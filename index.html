@@ -25,6 +25,10 @@
 #arrival-note img{border-radius:50%}
 #arrival-note small{font:14px/1.5 system-ui;letter-spacing:.08em;color:#c4d3cb}
 #arrival-note a{font:16px system-ui;color:#edcc8a}
+#dust{width:100%;height:100%;mix-blend-mode:normal;animation:floatDust 14s ease-in-out infinite alternate}
+@keyframes floatDust{from{transform:translate(-1%,2%);opacity:.66}to{transform:translate(1%,-2%);opacity:.95}}
+.suspended #dust,.still #dust{animation-play-state:paused}
+#room:is([data-view="3"],[data-view="4"]) #dust{opacity:.38;animation:none}
 /* A percentage-height flex child can collapse a bottom-aligned WebKit dialog. */
 .sheet:not(.wide) .sheet-inner{height:auto}
 .sheet-body{min-height:0}
@@ -34,7 +38,8 @@
  #lens #hall,#lens #desk,#lens #reader{will-change:auto}
  #lens #hall,#lens #desk img,#lens #dress,#lens #head,#lens #arrival,#lens #torso,
  #lens #arms canvas,.kitty,#dealer canvas{filter:none!important}
- #dust{mix-blend-mode:normal}
+ #lights i{mix-blend-mode:normal}
+ #reader:after{filter:none;background:radial-gradient(ellipse,#0009,transparent 70%)}
  .sheet::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 </style>
@@ -55,7 +60,7 @@ if(location.protocol!=='file:'&&location.hostname!=='appassets.androidplatform.n
 </script>
 <script src="./room/music.js"></script>
 <script src="./room/stage.js"></script>
-<script src="./room/three.js"></script>
+
 <script src="./site.js"></script>
 </body>
 </html>

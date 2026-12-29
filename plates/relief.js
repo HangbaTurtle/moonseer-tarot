@@ -55,7 +55,7 @@ function createGL(c){
   array(t,2);let ptr=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ptr);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);gl.bindVertexArray(null);
   return {vao,n:ix.length}
  }
- const flat=grid(1,1),relief=grid(228,342);
+ const flat=grid(1,1),relief=c.dataset.compact?grid(76,114):grid(228,342);
  const corners=gl.createVertexArray();gl.bindVertexArray(corners);
  array(new Float32Array([-1,-1,1,-1,-1,1,1,1]),2);
  const pinbuf=array(128*28,4,1,1,28,0);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,28,16);gl.vertexAttribDivisor(2,1);gl.bindVertexArray(null);
