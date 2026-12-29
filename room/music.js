@@ -47,7 +47,7 @@
       let low = 0;
       for (let i = Math.floor(.024 * ctx.sampleRate); i < data.length; i++) {
         low += (random(-1, 1) - low) * .41;
-        data[i] = low * Math.pow(1 - i / data.length, 4);
+        const t = 1 - i / data.length, t2 = t * t; data[i] = low * (t2 * t2);
       }
     }
     reverb.buffer = ir;
