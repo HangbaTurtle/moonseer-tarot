@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041919">
+<meta name="description" content="在月见的占卜室里，抽取今日指引，带着问题选择牌阵，或翻阅自己的塔罗手记。">
+<link rel="icon" href="./moon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./room/salon.webp">
+<link rel="preload" as="image" href="./room/reader-rest.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./room/table.webp">
+<title>月见塔罗 · MOONSEER</title>
+<style>body{margin:0;background:#041312;color:#f4deae}</style>
+  
+  <link rel="stylesheet" href="./style.css">
+<meta name="moon-mobile" content="1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="月见塔罗">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<style>
+#arrival-note{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1.15rem;background:radial-gradient(circle at center,#113536,#041312 76%);font:500 1.4rem/1.5 "Songti SC",serif;letter-spacing:.18em}
+#arrival-note img{border-radius:50%}
+#arrival-note small{font:14px/1.5 system-ui;letter-spacing:.08em;color:#c4d3cb}
+#arrival-note a{font:16px system-ui;color:#edcc8a}
+/* A percentage-height flex child can collapse a bottom-aligned WebKit dialog. */
+.sheet:not(.wide) .sheet-inner{height:auto}
+.sheet-body{min-height:0}
+@media (pointer:coarse){
+ body input:not([type=range]),body textarea,body select{font-size:16px!important}
+ /* Avoid large off-screen filter layers on GPU-constrained phones. */
+ #lens #hall,#lens #desk,#lens #reader{will-change:auto}
+ #lens #hall,#lens #desk img,#lens #dress,#lens #head,#lens #arrival,#lens #torso,
+ #lens #arms canvas,.kitty,#dealer canvas{filter:none!important}
+ #dust{mix-blend-mode:normal}
+ .sheet::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+</style>
+</head>
+<body>
+<div id="root"><div id="arrival-note" role="status"><img alt="" width="76" height="76" src="./icons/icon-180.png">月见塔罗<small>正在打开占卜室…</small><a href="./index.html" hidden>重新加载</a></div></div>
+<script>
+setTimeout(function(){
+  var note=document.getElementById('arrival-note')
+  if(note){
+    note.querySelector('small').textContent=location.hostname==='appassets.androidplatform.net'?'请更新系统 WebView 后再试':'加载较慢，请检查网络连接'
+    note.querySelector('a').hidden=false
+  }
+},15000)
+if(location.protocol!=='file:'&&location.hostname!=='appassets.androidplatform.net'&&window.isSecureContext&&'serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})
+}
+</script>
+<script src="./room/music.js"></script>
+<script src="./room/stage.js"></script>
+<script src="./room/three.js"></script>
+<script src="./site.js"></script>
+</body>
+</html>

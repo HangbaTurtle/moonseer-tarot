@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "月见塔罗",
+  "short_name": "月见塔罗",
+  "lang": "zh-CN",
+  "description": "与月见闲谈，抽一张牌，写下今天的感悟。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041312",
+  "theme_color": "#041919",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
